@@ -1,0 +1,97 @@
+/* 全局基础样式：深色科技蓝底 + 网格纹理 + 字体 */
+:root {
+  --color-bg: #07111f;
+  --color-panel: rgba(15, 34, 65, 0.72);
+  --color-border: rgba(93, 194, 254, 0.22);
+  --color-primary: #5dc2fe;
+  --color-cyan: #00e4ff;
+  --color-green: #00e4a0;
+  --color-yellow: #ffc632;
+  --color-red: #ff6b6b;
+  --color-text: #d4e5ff;
+  --color-text-dim: rgba(212, 229, 255, 0.55);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--color-bg);
+  font-family: 'Microsoft YaHei', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 屏幕容器外层：铺满视口，深色径向渐变 + 40px 网格纹理；双屏时垂直滚动 */
+.screen-wrap {
+  position: fixed;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  background:
+    radial-gradient(ellipse 120% 90% at 50% 0%, rgba(24, 64, 120, 0.55) 0%, rgba(7, 17, 31, 0) 60%),
+    radial-gradient(ellipse 100% 80% at 50% 110%, rgba(20, 50, 100, 0.4) 0%, rgba(7, 17, 31, 0) 55%),
+    linear-gradient(180deg, #081526 0%, #07111f 100%);
+}
+
+.screen-wrap::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(93, 194, 254, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(93, 194, 254, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+/* 隐藏滚动条（Chrome / Safari） */
+.screen-wrap::-webkit-scrollbar {
+  display: none;
+}
+
+/* 1920×2160 设计画布（两屏垂直拼接）：transform: scale() 等比缩放 */
+.screen {
+  position: absolute;
+  top: 0;
+  width: 1920px;
+  height: 2160px;
+  transform-origin: top left;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 单屏页面：1920×1080，两屏共用同一套设计基准 */
+.screen-page {
+  flex: none;
+  width: 1920px;
+  height: 1080px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 滚动占位：高度 = 2160 × 缩放比，保证滚动范围与视觉高度一致（transform 不影响布局尺寸） */
+.screen-sizer {
+  width: 1px;
+  pointer-events: none;
+}
+
+/* ECharts 容器：绝对定位撑满面板内容区（init 时即有确定尺寸） */
+.chart-fill {
+  position: absolute;
+  inset: 0;
+}
